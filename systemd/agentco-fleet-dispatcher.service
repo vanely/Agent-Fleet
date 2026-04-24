@@ -1,0 +1,18 @@
+[Unit]
+Description=Agent Co — Fleet Dispatcher (spawns claude for pending fleet.tasks)
+After=network-online.target agentco-relay.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Projects/agent-fleet
+EnvironmentFile=%h/Projects/agent-co/agent-company/.env
+Environment="PATH=/usr/local/bin:/usr/bin:/bin:%h/.nvm/versions/node/bin:%h/.local/bin:%h/.local/share/solana/install/active_release/bin"
+ExecStart=/usr/bin/npx tsx src/dispatcher.ts
+Restart=on-failure
+RestartSec=10
+StandardOutput=append:%h/Projects/agent-fleet/dispatcher.log
+StandardError=append:%h/Projects/agent-fleet/dispatcher.log
+
+[Install]
+WantedBy=default.target

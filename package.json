@@ -1,0 +1,28 @@
+{
+  "name": "agent-fleet",
+  "version": "0.1.0",
+  "description": "Orchestration layer for a fleet of specialized Claude CLI agents. Each agent has its own role, CWD, and persistent session. Tasks flow through Postgres; results stream back via the @agentco/messaging library.",
+  "type": "module",
+  "main": "src/index.ts",
+  "bin": {
+    "fleet": "src/cli/fleet.ts"
+  },
+  "scripts": {
+    "init": "tsx src/cli/init.ts",
+    "dispatch": "tsx src/dispatcher.ts",
+    "cli": "tsx src/cli/fleet.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agentco/messaging": "file:../agent-co/agent-company/packages/messaging",
+    "discord.js": "^14.26.3",
+    "dotenv": "^16.4.0",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

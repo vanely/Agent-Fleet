@@ -1,0 +1,52 @@
+# Secrets — never commit
+.env
+*.env.local
+**/.env
+!.env.example
+!**/.env.example
+
+# Node / TypeScript build artifacts
+**/node_modules/
+**/dist/
+**/build/
+*.tsbuildinfo
+
+# Logs & PIDs
+**/*.log
+**/*.pid
+
+# Per-install state — employee memory dirs are symlinks to each operator's
+# local Claude projects path, not portable. The dispatcher's init script
+# recreates them per-environment.
+employees/*/memory
+employees/*/memory/
+
+# Local DB + backups if anyone stages them here
+postgres-data/
+backups/
+*.sql.gz
+*.dump
+
+# Generated MCP / tool configs with absolute paths
+.mcp.json
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Editor cruft
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Temp
+tmp/
+*.tmp
+.npm/
+
+# Python bytecode (just in case any scripts land here later)
+__pycache__/
+*.pyc
+.pytest_cache/
